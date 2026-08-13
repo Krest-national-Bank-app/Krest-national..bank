@@ -150,7 +150,7 @@ export function Dashboard({ user }: { user: User }) {
         )}
       </main>
 
-      <footer className="border-t border-border/70 bg-navy-deep px-4 py-6 text-center text-xs text-muted-foreground">
+      <footer className="border-t border-border/70 bg-navy-deep px-4 pb-20 pt-6 text-center sm:pb-6 text-xs text-muted-foreground">
         © 2026 Krest National Bank. All rights reserved.
       </footer>
     </div>

@@ -88,17 +88,17 @@ export function Savings({ user }: { user: User }) {
 
   return (
     <Tabs defaultValue="hysa" className="space-y-5">
-      <TabsList className="w-full flex-wrap justify-start">
-        <TabsTrigger value="hysa">
+      <TabsList className="w-full justify-start overflow-x-auto">
+        <TabsTrigger value="hysa" className="shrink-0">
           <PiggyBank className="mr-1 size-4" /> HYSA
         </TabsTrigger>
-        <TabsTrigger value="cds">
+        <TabsTrigger value="cds" className="shrink-0">
           <Landmark className="mr-1 size-4" /> CDs
         </TabsTrigger>
-        <TabsTrigger value="goals">
+        <TabsTrigger value="goals" className="shrink-0">
           <Target className="mr-1 size-4" /> Goal Buckets
         </TabsTrigger>
-        <TabsTrigger value="rules">
+        <TabsTrigger value="rules" className="shrink-0">
           <Repeat className="mr-1 size-4" /> Recurring
         </TabsTrigger>
       </TabsList>
