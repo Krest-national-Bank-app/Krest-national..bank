@@ -224,12 +224,19 @@ export function AuthScreen() {
               variant="gold"
               className="w-full"
               onClick={() => {
-                if (newPass.length < 4) return toast.error("Use at least 4 characters.");
-                if (newPass !== confirmPass) return toast.error("Passwords do not match.");
+                if (newPass.length < 4) {
+                  toast.error("Use at least 4 characters.");
+                  return;
+                }
+                if (newPass !== confirmPass) {
+                  toast.error("Passwords do not match.");
+                  return;
+                }
                 updateUser({ password: newPass });
                 setResetOpen(false);
                 toast.success("Password updated.");
               }}
+
             >
               Update password
             </Button>
