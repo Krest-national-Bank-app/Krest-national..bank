@@ -128,7 +128,7 @@ export function Savings({ user }: { user: User }) {
                 <span>Simulate {simDays} days ahead</span>
                 <span className="font-semibold text-gold">+{money(interest)}</span>
               </div>
-              <Slider value={[simDays]} min={30} max={1825} step={30} onValueChange={([v]) => setSimDays(v)} />
+              <Slider value={[simDays]} min={30} max={1825} step={30} onValueChange={(v) => setSimDays(v[0] ?? simDays)} />
               <Button variant="gold" onClick={simulate}>
                 <Sparkles className="size-4" /> Simulate Growth
               </Button>
@@ -217,7 +217,7 @@ export function Savings({ user }: { user: User }) {
                 <span>Target</span>
                 <span className="font-semibold text-gold">{money(goalTarget)}</span>
               </div>
-              <Slider value={[goalTarget]} min={250} max={50000} step={250} onValueChange={([v]) => setGoalTarget(v)} />
+              <Slider value={[goalTarget]} min={250} max={50000} step={250} onValueChange={(v) => setGoalTarget(v[0] ?? goalTarget)} />
             </div>
             <Button variant="gold" onClick={addGoal}>
               <Plus className="size-4" /> Create bucket
@@ -242,7 +242,7 @@ export function Savings({ user }: { user: User }) {
                   min={250}
                   max={50000}
                   step={250}
-                  onValueChange={([v]) => patchGoal(goal.id, { target: v })}
+                  onValueChange={(v) => patchGoal(goal.id, { target: v[0] ?? goal.target })}
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2">
