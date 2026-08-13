@@ -238,8 +238,8 @@ export function DisplaySettings({ user, onClose }: { user: User; onClose: () => 
             <div className="space-y-4">
               <div className="grid grid-cols-3 gap-2">
                 <div className="space-y-1">
-                  <Label>Year</Label>
-                  <Input value={draft.year} onChange={(e) => setDraft({ ...draft, year: e.target.value })} inputMode="numeric" />
+                  <Label htmlFor="d-year">Year</Label>
+                  <Input id="d-year" value={draft.year} onChange={(e) => setDraft({ ...draft, year: e.target.value })} inputMode="numeric" />
                 </div>
                 <div className="space-y-1">
                   <Label>Month</Label>
@@ -253,19 +253,19 @@ export function DisplaySettings({ user, onClose }: { user: User; onClose: () => 
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label>Day</Label>
-                  <Input value={draft.day} onChange={(e) => setDraft({ ...draft, day: e.target.value })} inputMode="numeric" />
+                  <Label htmlFor="d-day">Day</Label>
+                  <Input id="d-day" value={draft.day} onChange={(e) => setDraft({ ...draft, day: e.target.value })} inputMode="numeric" />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div className="space-y-1">
-                  <Label>Hour</Label>
-                  <Input value={draft.hour} onChange={(e) => setDraft({ ...draft, hour: e.target.value })} inputMode="numeric" />
+                  <Label htmlFor="d-hour">Hour</Label>
+                  <Input id="d-hour" value={draft.hour} onChange={(e) => setDraft({ ...draft, hour: e.target.value })} inputMode="numeric" />
                 </div>
                 <div className="space-y-1">
-                  <Label>Minute</Label>
-                  <Input value={draft.minute} onChange={(e) => setDraft({ ...draft, minute: e.target.value })} inputMode="numeric" />
+                  <Label htmlFor="d-min">Minute</Label>
+                  <Input id="d-min" value={draft.minute} onChange={(e) => setDraft({ ...draft, minute: e.target.value })} inputMode="numeric" />
                 </div>
                 <div className="space-y-1">
                   <Label>AM / PM</Label>
@@ -280,8 +280,8 @@ export function DisplaySettings({ user, onClose }: { user: User; onClose: () => 
               </div>
 
               <div className="space-y-1">
-                <Label>Counterparty / recipient</Label>
-                <Input value={draft.counterparty} onChange={(e) => setDraft({ ...draft, counterparty: e.target.value })} />
+                <Label htmlFor="d-cp">Counterparty / recipient</Label>
+                <Input id="d-cp" value={draft.counterparty} onChange={(e) => setDraft({ ...draft, counterparty: e.target.value })} />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
@@ -297,8 +297,8 @@ export function DisplaySettings({ user, onClose }: { user: User; onClose: () => 
                   </Select>
                 </div>
                 <div className="space-y-1">
-                  <Label>Amount</Label>
-                  <Input value={draft.amount} onChange={(e) => setDraft({ ...draft, amount: e.target.value })} inputMode="decimal" />
+                  <Label htmlFor="d-amt">Amount</Label>
+                  <Input id="d-amt" value={draft.amount} onChange={(e) => setDraft({ ...draft, amount: e.target.value })} inputMode="decimal" />
                 </div>
               </div>
 
