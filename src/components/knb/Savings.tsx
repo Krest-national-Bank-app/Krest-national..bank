@@ -88,7 +88,7 @@ export function Savings({ user }: { user: User }) {
 
   return (
     <Tabs defaultValue="hysa" className="space-y-5">
-      <TabsList className="w-full justify-start overflow-x-auto">
+      <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-4">
         <TabsTrigger value="hysa" className="shrink-0">
           <PiggyBank className="mr-1 size-4" /> HYSA
         </TabsTrigger>
