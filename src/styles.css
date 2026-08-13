@@ -158,3 +158,26 @@
     color: var(--color-foreground);
   }
 }
+
+@utility brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+@utility gold-gradient-text {
+  background-image: var(--gradient-gold);
+  background-clip: text;
+  color: transparent;
+}
+
+@utility card-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+}
