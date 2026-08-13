@@ -1,24 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Toaster } from "@/components/ui/sonner";
+import { AuthScreen } from "@/components/knb/AuthScreen";
+import { Dashboard } from "@/components/knb/Dashboard";
+import { SupportWidget } from "@/components/knb/SupportWidget";
+import { loadState, useCurrentUser } from "@/lib/knb-store";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Krest National Bank — Personal Digital Banking Dashboard" },
+      {
+        name: "description",
+        content:
+          "Krest National Bank (KNB): manage checking, high-yield savings, CDs, goal buckets and security from one clean personal banking dashboard.",
+      },
+      { property: "og:title", content: "Krest National Bank — Elevating Your Financial Future" },
+      {
+        property: "og:description",
+        content: "Personal Digital Banking Dashboard with savings, CDs, goal buckets and 2FA security.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [hydrated, setHydrated] = useState(false);
+  const user = useCurrentUser();
+
+  useEffect(() => {
+    loadState();
+    setHydrated(true);
+  }, []);
+
+  if (!hydrated) {
+    return <div className="min-h-screen brand-gradient" />;
+  }
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {user ? <Dashboard user={user} /> : <AuthScreen />}
+      <SupportWidget user={user} />
+      <Toaster position="top-center" />
+    </>
   );
 }
